@@ -64,4 +64,12 @@ describe('AvaliacaoEstrelasComponent', () => {
             expect(component.classificacao).toBe(1);    
         })
     })
+
+    it('should update the DOM when the classification changes', () => {
+        const classificacao = 3;
+        component.classificar(classificacao);
+        fixture.detectChanges();    
+        const estrelaPreenchida = fixture.nativeElement.querySelector('.filled');
+        expect(estrelaPreenchida).toBeTruthy();
+    })
 });
