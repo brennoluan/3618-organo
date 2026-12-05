@@ -48,4 +48,13 @@ describe('AvaliacaoEstrelasComponent', () => {
         expect(onChangeSpy).toHaveBeenCalled();
     })
 
+    it('should not update the rating when the readonly property is true', () => {
+        const onChangeSpy = jest.spyOn(component, 'onTouched');
+        component.readOnly = true;
+        const classificacao= 5;
+        component.classificar(classificacao);
+        expect(onChangeSpy).not.toHaveBeenCalled();
+        expect(component.classificacao).not.toBe(classificacao);
+    })
+
 });
