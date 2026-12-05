@@ -57,4 +57,11 @@ describe('AvaliacaoEstrelasComponent', () => {
         expect(component.classificacao).not.toBe(classificacao);
     })
 
+    it('should ignore invalid values ​​and assign the value 1 to the classification', () => {
+        const valoresInvalidos = [-6, 0, 'abc', undefined];
+        valoresInvalidos.forEach(valorInvalido => {
+            component.writeValue(valorInvalido as any);
+            expect(component.classificacao).toBe(1);    
+        })
+    })
 });
