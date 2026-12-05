@@ -23,4 +23,10 @@ describe('CabecalhoComponent', () => {
         expect(component.alt).toBeDefined();
     });
 
+    it('should render the content based on the src and alt properties', () => {
+        component.src = 'https://example.com/test-image.jpg';
+        component.alt = 'Imagem teste';
+        expect(component).toMatchSnapshot();
+    })
+
 });
