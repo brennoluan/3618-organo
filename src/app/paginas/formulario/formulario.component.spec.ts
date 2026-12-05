@@ -31,4 +31,34 @@ describe('FormularioComponent', () => {
       classificacao: null,
     });
   });
+
+  it('should add new book', () => {
+    const novoLivro = {
+      titulo: 'Livro Teste',
+      autoria: 'Autor Teste',
+      imagem: 'imagem.jpg',
+      genero: 'romance',
+      dataLeitura: '2022-01-01',
+      classificacao: 5,
+    };
+
+    const adicionarLivroSpy = jest.spyOn(service, 'adicionarLivro');
+    const routeSpy = jest.spyOn(component['router'], 'navigate');
+    component.formulario.setValue(novoLivro);
+    component.adicionarLivro();
+
+    expect(adicionarLivroSpy).toHaveBeenCalledWith({
+      ...novoLivro,
+      genero: component.generos.find((g) => g.id === novoLivro.genero),
+    });
+    expect(component.formulario.value).toEqual({
+      titulo: null,
+      autoria: null,
+      imagem: null,
+      genero: null,
+      dataLeitura: null,
+      classificacao: null,
+    });
+    expect(routeSpy).toHaveBeenCalledWith(['lista-livros']);
+  });
 });
