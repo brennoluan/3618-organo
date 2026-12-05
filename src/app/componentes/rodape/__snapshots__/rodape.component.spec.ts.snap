@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`RodapeComponent should render the content based on the src and alt properties 1`] = `
+RodapeComponent {
+  "__ngContext__": 2,
+  "alt": "Imagem teste",
+  "src": "https://example.com/test-image.jpg",
+}
+`;
