@@ -18,7 +18,7 @@ describe('CabecalhoComponent', () => {
         expect(component).toBeTruthy();
     });
 
-    it('shoud define default values for src and alt', () => {
+    it('should define default values for src and alt', () => {
         expect(component.src).toBeDefined();
         expect(component.alt).toBeDefined();
     });
