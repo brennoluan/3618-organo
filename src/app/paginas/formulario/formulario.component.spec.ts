@@ -9,11 +9,11 @@ describe('FormularioComponent', () => {
   let fixture: ComponentFixture<FormularioComponent>;
   let service: LivroService;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
       imports: [FormularioComponent, ReactiveFormsModule, RouterTestingModule],
       providers: [LivroService, FormBuilder],
-    });
+    }).compileComponents();
 
     service = TestBed.inject(LivroService);
     fixture = TestBed.createComponent(FormularioComponent);
