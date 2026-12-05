@@ -34,4 +34,18 @@ describe('AvaliacaoEstrelasComponent', () => {
         expect(component.classificacao).toBe(classificacao);
     })
 
+    it('should call onChange when the classificar method is called', () => {
+        const onChangeSpy = jest.spyOn(component, 'onChange');
+        const classificacao = 3;
+        component.classificar(classificacao);
+        expect(onChangeSpy).toHaveBeenCalled();
+    })
+
+    it('should call onTouched when the classificar method is called', () => {
+        const onChangeSpy = jest.spyOn(component, 'onTouched');
+        const classificacao = 3;
+        component.classificar(classificacao);
+        expect(onChangeSpy).toHaveBeenCalled();
+    })
+
 });
